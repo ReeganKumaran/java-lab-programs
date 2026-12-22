@@ -12,10 +12,12 @@ public class Rectangle implements Shape {
         this.width = width;
     }
 
+    @Override
     public double area() {
         return length * width;
     }
 
+    @Override
     public double perimeter() {
         return 2 * (length + width);
     }

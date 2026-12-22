@@ -16,6 +16,8 @@ public class NumberPrinter implements Runnable {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
                 System.out.println(name + " was interrupted.");
+                Thread.currentThread().interrupt(); // keep the interrupted status
+                return; // stop printing, as the interrupt asked
             }
         }
     }

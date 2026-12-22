@@ -18,6 +18,7 @@ class Rectangle extends Figure {
         super(a, b);
     }
 
+    @Override
     double area() {
         System.out.println("Inside Area for Rectangle");
         return dim1 * dim2;
@@ -29,6 +30,7 @@ class Triangle extends Figure {
         super(a, b);
     }
 
+    @Override
     double area() {
         System.out.println("Inside Area for Triangle");
         return dim1 * dim2 / 2;

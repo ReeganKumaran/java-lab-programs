@@ -5,12 +5,21 @@ public class StudentEvaluation {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Enter student marks (0-100): ");
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input: marks must be a whole number from 0 to 100.");
+            scanner.close();
+            return;
+        }
         int marks = scanner.nextInt();
+        scanner.close();
 
         // 1. IF Statement - Basic check
-        if (marks >= 0 && marks <= 100) {
-            System.out.println("Valid marks entered.");
+        // Fixed: marks outside 0-100 are rejected instead of being graded
+        if (marks < 0 || marks > 100) {
+            System.out.println("Invalid marks: " + marks + " is not between 0 and 100.");
+            return;
         }
+        System.out.println("Valid marks entered.");
 
         // 2. IF-ELSE - Pass or Fail
         if (marks >= 35) {
@@ -73,6 +82,5 @@ public class StudentEvaluation {
             default:
                 System.out.println("Remarks: Invalid grade.");
         }
-        scanner.close();
     }
 }

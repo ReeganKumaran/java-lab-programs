@@ -36,12 +36,12 @@ public class Main {
 
         double circleRadius = 2.5;
         System.out.println("Area of circle with radius " + circleRadius + ": "
-                + calculator.area(circleRadius));
+                + String.format("%.2f", calculator.area(circleRadius)));
 
         double triangleBase = 6.0;
         double triangleHeight = 4.0;
         System.out.println("Area of triangle with base " + triangleBase
                 + " and height " + triangleHeight + ": "
-                + calculator.area(triangleBase, triangleHeight));
+                + String.format("%.2f", calculator.area(triangleBase, triangleHeight)));
     }
 }

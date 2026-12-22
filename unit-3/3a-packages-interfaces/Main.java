@@ -7,15 +7,19 @@ public class Main {
         try {
             Shape circle = new Circle(5);
             System.out.println("Circle:");
-            System.out.println("Area: " + circle.area());
-            System.out.println("Perimeter: " + circle.perimeter());
+            printDetails(circle);
 
             Shape rectangle = new Rectangle(4, 7);
             System.out.println("\nRectangle:");
-            System.out.println("Area: " + rectangle.area());
-            System.out.println("Perimeter: " + rectangle.perimeter());
+            printDetails(rectangle);
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    // Works for any class that implements the Shape interface
+    static void printDetails(Shape shape) {
+        System.out.printf("Area: %.2f%n", shape.area());
+        System.out.printf("Perimeter: %.2f%n", shape.perimeter());
     }
 }
