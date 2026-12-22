@@ -4,3 +4,4 @@ destination.txt
 .idea/
 .vscode/
 *.iml
+.DS_Store

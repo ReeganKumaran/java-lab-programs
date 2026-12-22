@@ -4,7 +4,7 @@ Lab programs for all five units, one folder per exercise. The code follows the l
 
 ## How to run
 
-From inside an exercise folder:
+You need a JDK, version 8 or later. Run each program from inside its own exercise folder:
 
 ```
 javac *.java
@@ -18,7 +18,23 @@ javac shapes/*.java Main.java
 java Main
 ```
 
-5c (servlet) and 5d (JSP) run on Apache Tomcat; see the notes in each file.
+Programs that ask for input check it: a wrong value shows a message and, in most programs, asks again.
+
+### Servlet and JSP (5c, 5d)
+
+These run on [Apache Tomcat](https://tomcat.apache.org/). In the steps below, `<tomcat>` is the Tomcat installation folder.
+
+**5c Servlet** (Tomcat 9; for Tomcat 10 or later, first change `javax.servlet` to `jakarta.servlet` in `HelloWorld.java`)
+
+1. Compile: `javac -cp "<tomcat>/lib/servlet-api.jar" HelloWorld.java`
+2. Copy `HelloWorld.class` to `<tomcat>/webapps/ROOT/WEB-INF/classes/` (create the folder if it is missing).
+3. Add the entries from this exercise's `web.xml` inside `<web-app>` in `<tomcat>/webapps/ROOT/WEB-INF/web.xml`.
+4. Restart Tomcat and open <http://localhost:8080/HelloWorld>.
+
+**5d JSP** (any Tomcat version from 8.5)
+
+1. Copy `showDateTime.jsp` to `<tomcat>/webapps/ROOT/`.
+2. Open <http://localhost:8080/showDateTime.jsp>.
 
 ## Contents
 
@@ -58,3 +74,15 @@ java Main
 - 4a: curly quotes replaced with straight quotes; added reading the file back.
 - 5a, 5b: window close button now works.
 - 5b: Cancel works even when the boxes are empty.
+
+## Other improvements
+
+- 1.a1, 1.a2, 1.a3: sizes and elements are checked, large values do not overflow, and columns line up.
+- 1.c: the sum is correct for large numbers (it overflowed from 65536 onwards).
+- 1.d: marks outside 0-100 are rejected instead of being graded.
+- 2.a1, 2.a2: each detail has its own prompt, and the bill and salary slip are lined up.
+- 2.d: dividing by zero shows only the error, not `Result: NaN` as well.
+- 3.c: both demos do the same work and print the time taken, so they can be compared.
+- 4b: a failed copy no longer displays an old `destination.txt`, and UTF-8 text displays correctly.
+- 5b: decimals work (7 / 2 = 3.5), errors say what is wrong, a Clear button is added, and the window can be resized.
+- 5c, 5d: complete HTML pages that also fit small screens.
